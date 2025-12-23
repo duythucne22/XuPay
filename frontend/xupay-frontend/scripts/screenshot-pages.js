@@ -11,6 +11,7 @@ const fs = require('fs');
     { path: '/previews/card', name: 'card' },
     { path: '/previews/neo', name: 'neo' },
     { path: '/previews/topbar', name: 'topbar' },
+    { path: '/previews/recent-transactions', name: 'recent-transactions' },
   ];
 
   if (!fs.existsSync('screenshots')) fs.mkdirSync('screenshots');
