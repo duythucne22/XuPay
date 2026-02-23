@@ -1,6 +1,7 @@
 package com.xupay.user.dto.response;
 
 import java.util.UUID;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * AuthResponse DTO
@@ -19,5 +20,12 @@ public record AuthResponse(
      */
     public AuthResponse(String token, Long expiresIn, UUID userId, String email) {
         this(token, "Bearer", expiresIn, userId, email);
+    }
+
+    // Provide an alias property `accessToken` in JSON so clients expecting
+    // `accessToken` receive the token while preserving the existing `token` property.
+    @JsonProperty("accessToken")
+    public String getAccessToken() {
+        return token;
     }
 }
